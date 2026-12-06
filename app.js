@@ -45,7 +45,7 @@ const q = encodeURIComponent(C.venue.mapQuery);
 $('#dirBtn').href = C.venue.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
 const end = new Date(start.getTime() + C.durationHours * 3600e3);
 const utc = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
-const details = `Together with their families, ${couple} invite you to witness their Nikah.`;
+const details = `Together with their families, ${couple} invite you to witness their Nikkah.`;
 $('#calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
   + `&text=${encodeURIComponent(C.title)}&dates=${utc(start)}/${utc(end)}`
   + `&details=${encodeURIComponent(details)}&location=${encodeURIComponent(C.venue.name + ', ' + C.venue.address)}&ctz=${encodeURIComponent(C.timezone)}`;
@@ -59,7 +59,7 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es =
 // contacts
 $('#contacts').innerHTML = (C.contacts || []).map(c => `<li><div><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div>
   <div class="acts"><a href="tel:+${intl(c.phone)}" aria-label="Call ${esc(c.name)}"><svg><use href="#phone"/></svg></a>
-  <a href="${wa(c.phone, `Assalamu alaikum! Regarding the Nikah of ${couple}…`)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}"><svg><use href="#wa"/></svg></a></div></li>`).join('');
+  <a href="${wa(c.phone, `Assalamu alaikum! Regarding the Nikkah of ${couple}…`)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}"><svg><use href="#wa"/></svg></a></div></li>`).join('');
 
 /* ---------- personalised cover: ?to=Name → "For Name" ---------- */
 (() => {
@@ -80,7 +80,7 @@ $('#contacts').innerHTML = (C.contacts || []).map(c => `<li><div><b>${esc(c.name
   let cells = '';
   for (let i = 0; i < first; i++) cells += '<span class="d pad" aria-hidden="true"></span>';
   for (let d = 1; d <= days; d++) cells += d === day
-    ? `<span class="d on" role="gridcell" aria-current="date" aria-label="${d} — Nikah day"><b>${d}</b><svg viewBox="0 0 44 44" aria-hidden="true"><path class="ring" d="M22 3.5c10.6 0 19 7.9 19 18.3S32.4 41 21.6 40.6C11 40.2 3 32.4 3.4 21.6 3.8 11.4 12.2 3.2 23.5 3.9"/></svg></span>`
+    ? `<span class="d on" role="gridcell" aria-current="date" aria-label="${d} — Nikkah day"><b>${d}</b><svg viewBox="0 0 44 44" aria-hidden="true"><path class="ring" d="M22 3.5c10.6 0 19 7.9 19 18.3S32.4 41 21.6 40.6C11 40.2 3 32.4 3.4 21.6 3.8 11.4 12.2 3.2 23.5 3.9"/></svg></span>`
     : `<span class="d" role="gridcell">${d}</span>`;
   grid.innerHTML = head + cells;
 })();
@@ -296,7 +296,7 @@ scrollTo(0, 0);
 function prepHero() {
   if (!motion) return;
   gsap.set('.hero-img', { scale: 1.12, filter: 'blur(5px) brightness(1.15)' });
-  gsap.set('.hero-eyebrow, .scroll-cue', { autoAlpha: 0, y: 12 });
+  gsap.set('.hero-bismillah, .hero-eyebrow, .scroll-cue', { autoAlpha: 0, y: 12 });
   gsap.set('.hero-names .ch', { autoAlpha: 0, y: 10, filter: 'blur(4px)' });
   gsap.set('.hero-names .amp', { autoAlpha: 0, scale: .7 });
 }
@@ -304,7 +304,8 @@ function heroIntro() {
   if (!motion) return;
   gsap.timeline({ defaults: { ease: 'power3.out' } })
     .to('.hero-img', { scale: 1, filter: 'blur(0px) brightness(1)', duration: .7, ease: 'power2.out' }, 0)
-    .to('.hero-eyebrow', { autoAlpha: 1, y: 0, duration: .55 }, .08)
+    .to('.hero-bismillah', { autoAlpha: 1, y: 0, duration: .55 }, .04)
+    .to('.hero-eyebrow', { autoAlpha: 1, y: 0, duration: .55 }, .12)
     .to('.hero-names .nm:first-child .ch', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .55, stagger: .025 }, .15)
     .to('.hero-names .amp', { autoAlpha: 1, scale: 1, duration: .4 }, .32)
     .to('.hero-names .nm:last-child .ch', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .55, stagger: .025 }, .38)

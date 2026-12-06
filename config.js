@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Abeera & Zeshan — Nikah invitation config
+   Abeera & Zeshan — Nikkah invitation config
    Edit only this file. Everything on the page is rendered from it.
    Lines marked  ⚠ PLACEHOLDER  must be replaced with real details.
    ========================================================================== */
 window.INVITE = {
-  title: "The Nikah of Abeera & Zeshan",
+  title: "The Nikkah of Abeera & Zeshan",
   timezone: "Asia/Karachi",
 
   // Thursday, 7 January 2027, 6:00 PM (Pakistan time)
@@ -17,27 +17,27 @@ window.INVITE = {
   cover: { poster: "media/poster.jpg", mp4: "media/cover.mp4", webm: "media/cover.webm", hint: "TAP TO OPEN" },
 
   invitation: {
-    eyebrow: "You are invited to\nthe Nikah ceremony of",
+    eyebrow: "You are invited to\nthe Nikkah ceremony of",
     dear: "Dear Friends and Family",
-    message: "Together with our families, we joyfully invite you to witness our Nikah and to bless us with your duas."
+    message: "Together with our families, we joyfully invite you to witness our Nikkah and to bless us with your duas."
   },
 
   // "A Blessed Beginning" — wording above/below the painted couple portrait
   beginning: {
-    lead: "With the blessings of Allah (SWT), we joyfully invite you to celebrate the blessed occasion of our Nikah.",
+    lead: "With the blessings of Allah (SWT), we joyfully invite you to celebrate the blessed occasion of our Nikkah.",
     note: "Two families, one prayer: that this union is filled with sakinah, mawaddah and rahmah."
   },
 
-  // ⚠ PLACEHOLDER times for the Nikah-day programme — change freely (12-hour, Pakistan time).
+  // ⚠ PLACEHOLDER times for the Nikkah-day programme — change freely (12-hour, Pakistan time).
   // icon: lantern | rings | dua | dinner   ·   key: true makes that stop the highlighted one.
   events: [
     { time: "5:30 PM", title: "Guest Arrival", note: "Welcome drinks on the lawn", icon: "lantern" },
-    { time: "6:00 PM", title: "Nikah",         note: "The Nikah ceremony", icon: "rings", key: true },
+    { time: "6:00 PM", title: "Nikkah",         note: "The Nikkah ceremony", icon: "rings", key: true },
     { time: "6:45 PM", title: "Dua",           note: "Prayers for the couple", icon: "dua" },
     { time: "8:00 PM", title: "Dinner",        note: "Dinner is served", icon: "dinner" }
   ],
 
-  // "Your presence is our present" — no-gifts note + nikah dua
+  // "Your presence is our present" — no-gifts note + nikkah dua
   presence: {
     lead: "Your prayers and presence are the greatest gift we could ask for. Kindly, no gifts.",
     duas: "Pray that our home is filled with sakinah, mawaddah and rahmah.",
