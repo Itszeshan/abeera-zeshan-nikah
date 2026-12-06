@@ -9,7 +9,7 @@ window.INVITE = {
 
   // Thursday, 7 January 2027, 6:00 PM (Pakistan time)
   dateISO: "2027-01-07T18:00:00+05:00",
-  durationHours: 3,                    // Add-to-Calendar end time
+  durationHours: 3,                    // Add-to-Calendar end time: 9:00 PM
 
   bride: { name: "Abeera", rel: "Daughter of", parents: "Mr. & Mrs. Sheikh Naveed Elahi" },
   groom: { name: "Zeshan", rel: "Son of",      parents: "Mr. & Mrs. Malik Iqbal Ahmed" },
@@ -28,13 +28,14 @@ window.INVITE = {
     note: "Two families, one prayer: that this union is filled with sakinah, mawaddah and rahmah."
   },
 
-  // ⚠ PLACEHOLDER times for the Nikkah-day programme — change freely (12-hour, Pakistan time).
-  // icon: lantern | rings | dua | dinner   ·   key: true makes that stop the highlighted one.
+  // Nikkah-day programme, 6:00 PM to 9:00 PM (Pakistan time).
+  // icon: lantern | rings | dua | dinner | farewell   ·   key: true highlights that stop.
   events: [
-    { time: "5:30 PM", title: "Guest Arrival", note: "Welcome drinks on the lawn", icon: "lantern" },
-    { time: "6:00 PM", title: "Nikkah",         note: "The Nikkah ceremony", icon: "rings", key: true },
-    { time: "6:45 PM", title: "Dua",           note: "Prayers for the couple", icon: "dua" },
-    { time: "8:00 PM", title: "Dinner",        note: "Dinner is served", icon: "dinner" }
+    { time: "6:00 PM", title: "Guest Arrival",        note: "Welcome on the lawn",              icon: "lantern" },
+    { time: "6:30 PM", title: "Nikkah Ceremony",      note: "The Nikkah is solemnised",         icon: "rings", key: true },
+    { time: "7:15 PM", title: "Dua & Mubarakbad",     note: "Prayers and congratulations",      icon: "dua" },
+    { time: "8:00 PM", title: "Dinner",               note: "Dinner is served",                 icon: "dinner" },
+    { time: "9:00 PM", title: "Farewell",             note: "With love, until we meet again",   icon: "farewell" }
   ],
 
   // "Your presence is our present" — no-gifts note + nikkah dua
