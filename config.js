@@ -12,7 +12,7 @@ window.INVITE = {
   durationHours: 3,                    // Add-to-Calendar end time: 9:00 PM
 
   bride: { name: "Abeera", rel: "Daughter of", parents: "Mr. & Mrs. Sheikh Naveed Elahi" },
-  groom: { name: "Zeshan", rel: "Son of",      parents: "Mr. & Mrs. Malik Iqbal Ahmed" },
+  groom: { name: "Zeshan", rel: "Son of",      parents: "Late Mr. Malik Iqbal Ahmed & Mrs. Malik Iqbal Ahmed" },
 
   cover: { poster: "media/poster.jpg", mp4: "media/cover.mp4", webm: "media/cover.webm", hint: "TAP TO OPEN" },
 
@@ -73,7 +73,7 @@ window.INVITE = {
     heading: "Thank You",
     note: "Thank you for your presence and your duas. May Allah bless you, and bless this union with love, mercy and barakah, Ameen.",
     signoff: "With love and gratitude,",
-    families: "The families of Sheikh Naveed Elahi & Malik Iqbal Ahmed"
+    families: "The families of Sheikh Naveed Elahi & Late Malik Iqbal Ahmed"
   },
 
   // Background music — starts when the envelope is opened; the round button (top right) plays/pauses it.
