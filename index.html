@@ -33,6 +33,8 @@
     <symbol id="spk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" fill="none" stroke="currentColor" stroke-width="1.4" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
     <symbol id="i-dua" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M14.5 3.5a8.5 8.5 0 1 0 6 14.4A7.2 7.2 0 0 1 14.5 3.5Z"/><path fill="currentColor" d="M18 5.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/><path fill="currentColor" d="M12 2.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.1 17.9 17.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 7.5h14M5 12h9M5 16.5h14"/></g></symbol>
   </defs>
 </svg>
 
@@ -216,6 +218,19 @@
     </div>
   </section>
 
+  <!-- DRESS CODE -->
+  <section id="dresscode" class="sec sec-dress">
+    <p class="eyebrow" id="dcEyebrow"></p>
+    <h2 class="script-h" id="dcTitle">Dress Code</h2>
+    <svg class="divider" aria-hidden="true"><use href="#div"/></svg>
+    <div class="dress-card" data-reveal>
+      <p class="dress-intro" id="dcIntro"></p>
+      <ul class="dress-avoid" id="dcAvoid"></ul>
+      <div class="dress-lead"><span class="dl-line" aria-hidden="true"></span><p id="dcLead"></p><span class="dl-line" aria-hidden="true"></span></div>
+      <ul class="swatches" id="dcSwatches" aria-label="Suggested colours"></ul>
+    </div>
+  </section>
+
   <!-- CONTACTS -->
   <section id="contact" class="sec sec-contact">
     <h2 class="script-h">Hosts &amp; Contact</h2>
@@ -242,6 +257,25 @@
     <img src="assets/floral-bottom.webp" alt="" class="close-flora" loading="lazy">
   </footer>
 </main>
+
+<!-- ============ SECTION NAVIGATOR ============ -->
+<div class="sec-nav" id="secNav" hidden>
+<nav class="sec-rail" id="secRail" aria-label="Sections"></nav>
+<button class="jump-btn" id="jumpBtn" type="button" aria-label="Jump to a section" aria-haspopup="dialog" aria-expanded="false" aria-controls="jumpSheet">
+  <svg aria-hidden="true"><use href="#i-menu"/></svg><span aria-hidden="true">Jump to</span>
+</button>
+</div>
+<div class="jump" id="jump" hidden>
+  <div class="jump-backdrop" id="jumpBackdrop"></div>
+  <div class="jump-sheet" id="jumpSheet" role="dialog" aria-modal="true" aria-labelledby="jumpTitle" tabindex="-1">
+    <span class="jump-grip" aria-hidden="true"></span>
+    <p class="jump-kicker">Abeera <i>&amp;</i> Zeshan</p>
+    <h2 class="jump-title" id="jumpTitle">Jump to a section</h2>
+    <svg class="divider" aria-hidden="true"><use href="#div"/></svg>
+    <ol class="jump-list" id="jumpList"></ol>
+    <button class="jump-close" id="jumpClose" type="button">Close</button>
+  </div>
+</div>
 
 <script src="config.js"></script>
 <script src="vendor/gsap.min.js"></script>

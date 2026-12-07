@@ -386,6 +386,8 @@ if (motion && window.ScrollTrigger) {
   up('.events-date', '#events', 'top 80%');
   up('.qubool-copy > *', '.qubool-copy', 'top 88%', { stagger: .08 });
   up('.presence-lead', '#presence', 'top 80%');
+  up('.dress-intro, .dress-avoid li, .dress-lead', '.dress-card', 'top 85%', { stagger: .07 });
+  gsap.from('.swatch', { autoAlpha: 0, scale: .8, y: 8, duration: .45, stagger: .05, ease: 'back.out(1.6)', scrollTrigger: once('.swatches', 'top 90%') });
   up('.host', '.hosts', 'top 90%');
   up('#dirBtn', '#dirBtn', 'top 95%');
   up('.contact-note, .contacts li', '#contact', 'top 85%');
@@ -393,4 +395,112 @@ if (motion && window.ScrollTrigger) {
   cl.from('.closing > :not(.close-flora)', { autoAlpha: 0, y: 14, duration: .6, stagger: .05, ease: 'power3.out' })
     .from('.close-flora', { autoAlpha: 0, y: 24, duration: .7, ease: 'power3.out' }, .1);
 }
+
+/* ---------- dress code ---------- */
+(() => {
+  const D = C.dressCode; if (!D || !$('#dresscode')) return;
+  $('#dcEyebrow').textContent = D.eyebrow || '';
+  $('#dcTitle').textContent = D.title || 'Dress Code';
+  $('#dcIntro').textContent = D.intro || '';
+  $('#dcLead').textContent = D.paletteLead || '';
+  $('#dcAvoid').innerHTML = (D.avoid || []).map(t => {
+    const m = String(t).match(/^(No [^—–-]+?)\s*([—–-])\s*(.*)$/);
+    const body = m ? `<span><b>${esc(m[1])}</b> ${esc(m[2])} ${esc(m[3])}</span>` : `<span>${esc(t)}</span>`;
+    return `<li><svg class="no-ic" aria-hidden="true"><use href="#i-no"/></svg>${body}</li>`;
+  }).join('');
+  $('#dcSwatches').innerHTML = (D.colours || []).map(c => `<li class="swatch" style="--sw:${esc(c.hex)};--ink:${esc(c.ink || '#2a1a10')}">${esc(c.name)}</li>`).join('');
+})();
+
+/* ---------- section navigator: dot rail + jump-to bottom sheet ---------- */
+(() => {
+  const rail = $('#secRail'), nav = $('#secNav'), btn = $('#jumpBtn'), wrap = $('#jump'), sheet = $('#jumpSheet'), list = $('#jumpList');
+  if (!rail || !nav || !btn || !wrap) return;
+  const NAV = [
+    { id: 'hero', label: 'Invitation' },
+    { id: 'beginning', label: 'A Blessed Beginning' },
+    { id: 'countdown', label: 'Countdown' },
+    { id: 'date', label: 'The Nikkah Date' },
+    { id: 'calendar', label: 'Save the Date' },
+    { id: 'events', label: 'Order of Events' },
+    { id: 'venue', label: 'Venue & Location' },
+    { id: 'dresscode', label: 'Dress Code' },
+    { id: 'contact', label: 'Hosts & Contact' },
+    { id: 'closing', label: 'Thank You' }
+  ].filter(n => document.getElementById(n.id));
+  const chev = '<svg class="jl-go" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-90 7 4)"/></svg>';
+  rail.innerHTML = NAV.map((n, i) => `<button class="rail-dot" type="button" data-i="${i}" aria-label="Go to ${esc(n.label)}"><i></i><span aria-hidden="true">${esc(n.label)}</span></button>`).join('');
+  list.innerHTML = NAV.map((n, i) => `<li data-i="${i}"><a href="#${n.id}"><span class="jl-n">${String(i + 1).padStart(2, '0')}</span><span class="jl-t">${esc(n.label)}</span>${chev}</a></li>`).join('');
+  const dots = $$('.rail-dot', rail), items = $$('li', list);
+  const targets = NAV.map(n => document.getElementById(n.id));
+
+  /* active section = the last nav section whose top has passed 45% of the viewport */
+  let active = -1;
+  const setActive = i => {
+    if (i === active) return; active = i;
+    dots.forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    items.forEach((li, k) => li.classList.toggle('on', k === i));
+  };
+  const compute = () => {
+    const line = innerHeight * 0.45; let cur = 0;
+    targets.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) cur = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = targets.length - 1;
+    setActive(cur);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(compute, { rootMargin: '-45% 0px -55% 0px', threshold: 0 });
+    targets.forEach(el => io.observe(el));
+  }
+  let tick = 0;
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; compute(); }); }, { passive: true });
+  addEventListener('resize', compute);
+
+  const goTo = i => {
+    const el = targets[i]; if (!el) return;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setActive(i);
+  };
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+
+  /* bottom sheet */
+  let lastFocus = null, closeT = 0;
+  const openSheet = () => {
+    clearTimeout(closeT); lastFocus = document.activeElement;
+    wrap.hidden = false; document.documentElement.classList.add('nav-open');
+    btn.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('open')));
+    setTimeout(() => sheet.focus({ preventScroll: true }), reduce ? 0 : 60);
+  };
+  const closeSheet = (after) => {
+    wrap.classList.remove('open'); document.documentElement.classList.remove('nav-open');
+    btn.setAttribute('aria-expanded', 'false');
+    closeT = setTimeout(() => { wrap.hidden = true; if (typeof after === 'function') after(); }, reduce ? 0 : 460);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', openSheet);
+  $('#jumpBackdrop').addEventListener('click', () => closeSheet());
+  $('#jumpClose').addEventListener('click', () => closeSheet());
+  list.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+    const i = +a.parentElement.dataset.i;
+    closeSheet(() => goTo(i));
+  });
+  document.addEventListener('keydown', e => {
+    if (wrap.hidden) return;
+    if (e.key === 'Escape') { e.stopPropagation(); closeSheet(); }
+    if (e.key === 'Tab') { // simple focus trap inside the sheet
+      const f = $$('a,button', sheet).filter(x => x.offsetParent !== null); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+
+  /* only after the envelope is opened */
+  const reveal = () => {
+    nav.hidden = false; compute();
+    setTimeout(() => { nav.classList.add("show"); }, reduce ? 0 : 600);
+  };
+  if (window.__coverDone) reveal();
+  else { const t = setInterval(() => { if (window.__coverDone) { clearInterval(t); reveal(); } }, 200); }
+})();
 })();

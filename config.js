@@ -63,6 +63,31 @@ window.INVITE = {
     mapUrl: ""
   },
 
+  // Dress code section (between "Your presence is our present" and Hosts & Contact)
+  dressCode: {
+    eyebrow: "A little note on attire",
+    title: "Dress Code",
+    intro: "You are warmly welcome to wear any colour you love — dress bright, beautiful & festive!",
+    avoid: [
+      "No Red — reserved exclusively for our bride Abeera.",
+      "No White / Ivory — out of respect for the bride.",
+      "No Black — let’s keep the evening joyful & colourful."
+    ],
+    paletteLead: "You will look stunning in:",
+    // chip colour, and the text colour on top of it
+    colours: [
+      { name: "Dusty Rose", hex: "#c98a93", ink: "#3a1a1e" },
+      { name: "Sage Green", hex: "#a3b18a", ink: "#25301a" },
+      { name: "Warm Oak",   hex: "#b08968", ink: "#2e1d10" },
+      { name: "Lilac",      hex: "#c3aed6", ink: "#2f2240" },
+      { name: "Mint",       hex: "#b7dfc9", ink: "#1d3a2a" },
+      { name: "Gold",       hex: "#d4a94a", ink: "#3a2a0c" },
+      { name: "Sky Blue",   hex: "#a9cbe3", ink: "#17303f" },
+      { name: "Emerald",    hex: "#296e51", ink: "#f4fbf6" },
+      { name: "Peach",      hex: "#f4c2a1", ink: "#4a2a18" }
+    ]
+  },
+
   // ⚠ PLACEHOLDER contacts — numbers are dummy. Tap-to-call and WhatsApp use these.
   contacts: [
     { name: "Mohib Elahi", phone: "+92 300 0000000" },
