@@ -70,7 +70,6 @@ window.INVITE = {
     intro: "You are warmly welcome to wear any pastel colour you love — soft, beautiful & festive!",
     avoid: [
       "No Red — reserved exclusively for our bride Abeera.",
-      "No White / Ivory — out of respect for the bride.",
       "No Black — let’s keep the evening soft & joyful."
     ],
     paletteLead: "You will look stunning in:",
