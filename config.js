@@ -12,7 +12,7 @@ window.INVITE = {
   durationHours: 3,                    // Add-to-Calendar end time: 9:00 PM
 
   bride: { name: "Abeera", rel: "Daughter of", parents: "Mr. & Mrs. Sheikh Naveed Elahi" },
-  groom: { name: "Zeshan", rel: "Son of",      parents: "Mrs. Malik Iqbal Ahmed", hostParents: "Mr. Malik Iqbal Ahmed (Late) & Mrs. Malik Iqbal Ahmed" },
+  groom: { name: "Zeshan", rel: "Son of",      parents: "Mr. & Mrs. Malik Iqbal Ahmed", hostParents: "Mr. Malik Iqbal Ahmed (Late) & Mrs. Malik Iqbal Ahmed" },
 
   cover: { poster: "media/poster.jpg", mp4: "media/cover.mp4", webm: "media/cover.webm", hint: "TAP TO OPEN" },
 
