@@ -27,7 +27,7 @@ $$('[data-split]').forEach(el => {
   el.setAttribute('aria-label', el.textContent);
   el.innerHTML = [...el.textContent].map(c => `<span class="ch" aria-hidden="true">${esc(c)}</span>`).join('');
 });
-$('#thxHead').textContent = C.closing.heading; $('#thxNote').textContent = C.closing.note; $('#thxSign').textContent = C.closing.signoff; $('#thxFam').textContent = C.closing.families;
+if ($('#thxHead')) { $('#thxHead').textContent = C.closing.heading; $('#thxNote').textContent = C.closing.note; $('#thxSign').textContent = C.closing.signoff; $('#thxFam').textContent = C.closing.families; }
 const timeNice = fmt(start, { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, ' ').replace(/\b(am|pm)\b/i, m => m.toUpperCase());
 const closeTag = $('#closeTag');
 if (closeTag) closeTag.innerHTML = `<span class="when-date">Thursday · ${longDate(start)}</span><span class="when-time">${timeNice}, InshaAllah</span>`;
