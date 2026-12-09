@@ -46,13 +46,13 @@ $('#dirBtn').href = C.venue.mapUrl || `https://www.google.com/maps/search/?api=1
 const end = new Date(start.getTime() + C.durationHours * 3600e3);
 const utc = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
 const details = `Together with their families, ${couple} invite you to witness their Nikkah.`;
-$('#calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+if ($('#calBtn')) $('#calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
   + `&text=${encodeURIComponent(C.title)}&dates=${utc(start)}/${utc(end)}`
   + `&details=${encodeURIComponent(details)}&location=${encodeURIComponent(C.venue.name + ', ' + C.venue.address)}&ctz=${encodeURIComponent(C.timezone)}`;
 const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AZ Nikah//EN', 'BEGIN:VEVENT', `UID:az-nikah-${utc(start)}@invite`, `DTSTAMP:${utc(new Date())}`,
   `DTSTART:${utc(start)}`, `DTEND:${utc(end)}`, `SUMMARY:${C.title}`, `DESCRIPTION:${details}`,
   `LOCATION:${(C.venue.name + ', ' + C.venue.address).replace(/,/g, '\\,')}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-$('#icsBtn').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+if ($('#icsBtn')) $('#icsBtn').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 const mapFrame = $('#mapFrame');
 const loadMap = () => { if (!mapFrame.src) mapFrame.src = `https://maps.google.com/maps?q=${q}&z=15&output=embed`; };
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadMap(); io.disconnect(); } }, { rootMargin: '600px 0px' }); io.observe(mapFrame); } else loadMap();
@@ -380,9 +380,6 @@ if (motion && window.ScrollTrigger) {
   up('.arch-invite > *', '.arch-invite', 'top 92%');
   up('.venue-name, .venue-addr', '#venue', 'top 75%');
   up('#beginning .eyebrow, .begin-lead, .begin-note', '#beginning', 'top 80%');
-  up('#calendar .eyebrow, .cal-main, #calendar .cal-links', '#calendar', 'top 80%');
-  gsap.from('.month .d', { autoAlpha: 0, scale: .85, duration: .35, stagger: .012, ease: 'power2.out', scrollTrigger: once('.month', 'top 85%') });
-  gsap.from('.d.on .ring', { strokeDashoffset: 130, duration: 1.1, ease: 'power2.inOut', delay: .5, scrollTrigger: once('.month', 'top 85%') });
   up('.events-date', '#events', 'top 80%');
   up('.qubool-copy > *', '.qubool-copy', 'top 88%', { stagger: .08 });
   up('.presence-lead', '#presence', 'top 80%');
