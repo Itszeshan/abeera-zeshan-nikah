@@ -718,3 +718,4 @@ html.nav-open,html.nav-open body{overflow:hidden}
 .thanks-end{margin:18px auto 8px}
 .sec-contact .contact-note{margin-top:0}
 .thanks-div{display:block;margin:0 auto 14px}
+.begin-kids{font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px;line-height:1.35;color:var(--text);text-align:center;margin:4px auto 18px;max-width:300px}.begin-kids .heart{font-style:normal;font-size:.9em}
