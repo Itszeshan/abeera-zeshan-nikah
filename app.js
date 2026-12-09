@@ -36,7 +36,7 @@ if (whenEl) whenEl.innerHTML = `<span class="when-date">Thursday, ${longDate(sta
 $('#uDay').textContent = fmt(start, { weekday: 'long' });
 $('#uNum').textContent = fmt(start, { day: 'numeric' });
 $('#uMonth').textContent = fmt(start, { month: 'long' }) + ' ' + fmt(start, { year: 'numeric' });
-$('#uTime').innerHTML = `<span class="time-val">${timeNice}</span>, <span class="insha">InshaAllah</span>`;
+if ($('#uTime')) $('#uTime').innerHTML = `<span class="time-val">${timeNice}</span>, <span class="insha">InshaAllah</span>`;
 
 // venue + calendar
 $('#vName').textContent = C.venue.name;
@@ -88,7 +88,7 @@ $('#contacts').innerHTML = (C.contacts || []).map(c => `<li><div><b>${esc(c.name
 /* ---------- order of events: scroll-drawn gold path, travelling diya, icons that draw themselves ---------- */
 (() => {
   const ol = $('#timeline'), sec = $('#events'); if (!ol || !sec) return;
-  $('#eventsDate').textContent = `${fmt(start, { weekday: 'long' })}, ${longDate(start)}`;
+  if ($('#eventsDate')) $('#eventsDate').textContent = `${fmt(start, { weekday: 'long' })}, ${longDate(start)}`;
   // Line icons, drawn on a 48×48 grid. Every path is pathLength=1 so the draw-on effect is one CSS rule.
   const P = (d, n) => `<path d="${d}" pathLength="1" style="--n:${n}"/>`;
   const ICONS = {
@@ -416,9 +416,8 @@ if (motion && window.ScrollTrigger) {
     { id: 'families', label: 'Invitation' },
     { id: 'beginning', label: 'A Blessed Beginning' },
     { id: 'countdown', label: 'Countdown' },
-    { id: 'date', label: 'The Nikkah Date' },
+    { id: 'date', label: 'Nikkah Date & Events' },
     { id: 'calendar', label: 'Save the Date' },
-    { id: 'events', label: 'Order of Events' },
     { id: 'venue', label: 'Venue & Location' },
     { id: 'dresscode', label: 'Dress Code' },
     { id: 'contact', label: 'Hosts & Contact' },

@@ -694,3 +694,7 @@ html.nav-open,html.nav-open body{overflow:hidden}
 /* tighter gap now the Blessed Beginning heading & lead are gone */
 .sec-begin{padding-top:28px}
 .sec-begin .portrait{margin-top:0}
+
+/* Order of Events merged into the Nikkah Date slide (no title, seamless) */
+.sec-date{padding-bottom:8px}
+.sec-events{background:none;box-shadow:none;padding-top:12px}
