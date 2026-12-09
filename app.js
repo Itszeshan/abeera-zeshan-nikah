@@ -420,7 +420,7 @@ if (motion && window.ScrollTrigger) {
     { id: 'calendar', label: 'Save the Date' },
     { id: 'venue', label: 'Venue & Location' },
     { id: 'dresscode', label: 'Dress Code' },
-    { id: 'contact', label: 'Hosts & Contact' },
+    { id: 'contact', label: 'Contact' },
     { id: 'closing', label: 'Thank You' }
   ].filter(n => document.getElementById(n.id));
   const chev = '<svg class="jl-go" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-90 7 4)"/></svg>';

@@ -716,3 +716,4 @@ html.nav-open,html.nav-open body{overflow:hidden}
 .thanks-line{font-family:var(--serif);font-style:italic;font-weight:500;font-size:30px;line-height:1.2;color:var(--text);margin:0}
 .thanks-tag{font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:.06em;color:var(--crimson);margin:10px 0 0}
 .thanks-end{margin:18px auto 8px}
+.sec-contact .contact-note{margin-top:0}
