@@ -57,7 +57,7 @@ const mapFrame = $('#mapFrame');
 const loadMap = () => { if (!mapFrame.src) mapFrame.src = `https://maps.google.com/maps?q=${q}&z=15&output=embed`; };
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadMap(); io.disconnect(); } }, { rootMargin: '600px 0px' }); io.observe(mapFrame); } else loadMap();
 // contacts
-$('#contacts').innerHTML = (C.contacts || []).map(c => `<li><div><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div>
+$('#contacts').innerHTML = (C.contacts || []).map(c => !c.phone ? `<li class="no-phone"><div><b>${esc(c.name)}</b></div></li>` : `<li><div><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div>
   <div class="acts"><a href="tel:+${intl(c.phone)}" aria-label="Call ${esc(c.name)}"><svg><use href="#phone"/></svg></a>
   <a href="${wa(c.phone, `Assalamu alaikum! Regarding the Nikkah of ${couple}…`)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}"><svg><use href="#wa"/></svg></a></div></li>`).join('');
 
