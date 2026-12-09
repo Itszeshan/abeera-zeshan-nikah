@@ -698,3 +698,17 @@ html.nav-open,html.nav-open body{overflow:hidden}
 /* Order of Events merged into the Nikkah Date slide (no title, seamless) */
 .sec-date{padding-bottom:8px}
 .sec-events{background:none;box-shadow:none;padding-top:12px}
+
+/* compact order of events */
+.sec-events .timeline{--med:52px}
+.tl-item{padding-left:calc(var(--med) + 16px);margin-bottom:22px}
+.tl-medal svg{width:26px;height:26px}
+.tl-body{padding-top:0}
+.tl-body time{font-size:clamp(18px,5vw,21px)}
+.tl-body b{font-size:16px;margin-top:2px}
+.tl-body small{font-size:13px;margin-top:1px}
+.tl-flourish{width:72px;margin-top:7px}
+.tl-halo{left:-12px;top:-12px;width:24px;height:24px}
+.tl-flame{left:-4px;top:-7px;width:8px;height:13px}
+.sec-events .timeline{margin-top:18px;max-width:280px}
+.tl-item.key .tl-body b{font-size:16px}

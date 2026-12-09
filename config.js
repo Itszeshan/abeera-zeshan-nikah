@@ -31,11 +31,9 @@ window.INVITE = {
   // Nikkah-day programme, 6:00 PM to 9:00 PM (Pakistan time).
   // icon: lantern | rings | dua | dinner | farewell   ·   key: true highlights that stop.
   events: [
-    { time: "6:00 PM", title: "Guest Arrival",        note: "Welcome on the lawn",              icon: "lantern" },
-    { time: "6:30 PM", title: "Nikkah Ceremony",      note: "The Nikkah is solemnised",         icon: "rings", key: true },
-    { time: "7:15 PM", title: "Dua & Mubarakbad",     note: "Prayers and congratulations",      icon: "dua" },
-    { time: "8:00 PM", title: "Dinner",               note: "Dinner is served",                 icon: "dinner" },
-    { time: "9:00 PM", title: "Farewell",             note: "With love, until we meet again",   icon: "farewell" }
+    { time: "6:00 PM", title: "Arrival of Guests", note: "Welcome on the lawn",      icon: "lantern" },
+    { time: "7:00 PM", title: "Nikkah Ceremony",   note: "The Nikkah is solemnised", icon: "rings", key: true },
+    { time: "8:00 PM", title: "Dinner",            note: "Dinner is served",         icon: "dinner" }
   ],
 
   // "Your presence is our present" — no-gifts note + nikkah dua
