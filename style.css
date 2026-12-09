@@ -690,3 +690,7 @@ html.nav-open,html.nav-open body{overflow:hidden}
 .arch-ayah-en{font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;line-height:1.35;color:var(--on-paper,#2f2618);margin-top:2px}
 .arch-ayah-ref{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--on-paper-soft,#5b4b33);margin-top:3px}
 .arch-copy{bottom:22%}
+
+/* tighter gap now the Blessed Beginning heading & lead are gone */
+.sec-begin{padding-top:28px}
+.sec-begin .portrait{margin-top:0}
