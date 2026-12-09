@@ -61,6 +61,33 @@
 <main id="invite" class="invite" aria-hidden="true">
   <canvas id="amb" class="amb" aria-hidden="true"></canvas>
 
+  <!-- NAMES ARCH -->
+  <section id="families" class="sec sec-names">
+    <div class="arch-card">
+      <img src="assets/names-arch.webp" alt="" class="arch-art" loading="lazy">
+      <div class="arch-copy">
+        <p class="arch-ar" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="label" data-bind="invitation.eyebrow"></p>
+        <h3 class="arch-name" data-bind="bride.name"></h3>
+        <p class="label-soft" data-bind="bride.rel"></p>
+        <p class="label" data-bind="bride.parents"></p>
+        <p class="arch-with">With</p>
+        <h3 class="arch-name" data-bind="groom.name"></h3>
+        <p class="label-soft" data-bind="groom.rel"></p>
+        <p class="label" data-bind="groom.parents"></p>
+        <div class="arch-ayah">
+          <p class="arch-ayah-ar" lang="ar" dir="rtl" data-bind="ayahCard.arabic"></p>
+          <p class="arch-ayah-en" data-bind="ayahCard.english"></p>
+          <p class="arch-ayah-ref" data-bind="ayahCard.ref"></p>
+        </div>
+      </div>
+    </div>
+    <div class="arch-invite">
+      <p class="arch-dear" data-bind="invitation.dear"></p>
+      <p class="arch-msg" data-bind="invitation.message"></p>
+    </div>
+  </section>
+
   <!-- A BLESSED BEGINNING (couple portrait in their Nikkah outfits) -->
   <section id="beginning" class="sec sec-begin">
     <p class="eyebrow">With love &amp; blessings</p>
@@ -86,28 +113,6 @@
     </div>
     <p class="event-when" id="countWhen"></p>
     <p class="count-done" id="countDone" hidden>Alhamdulillah — the day is here.</p>
-  </section>
-
-  <!-- NAMES ARCH -->
-  <section id="families" class="sec sec-names">
-    <div class="arch-card">
-      <img src="assets/names-arch.webp" alt="" class="arch-art" loading="lazy">
-      <div class="arch-copy">
-        <p class="arch-ar" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-        <p class="label" data-bind="invitation.eyebrow"></p>
-        <h3 class="arch-name" data-bind="bride.name"></h3>
-        <p class="label-soft" data-bind="bride.rel"></p>
-        <p class="label" data-bind="bride.parents"></p>
-        <p class="arch-with">With</p>
-        <h3 class="arch-name" data-bind="groom.name"></h3>
-        <p class="label-soft" data-bind="groom.rel"></p>
-        <p class="label" data-bind="groom.parents"></p>
-      </div>
-    </div>
-    <div class="arch-invite">
-      <p class="arch-dear" data-bind="invitation.dear"></p>
-      <p class="arch-msg" data-bind="invitation.message"></p>
-    </div>
   </section>
 
   <!-- NIKKAH DATE (scratch heart) -->

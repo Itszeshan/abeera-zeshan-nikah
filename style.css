@@ -682,3 +682,11 @@ html.nav-open,html.nav-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .sec-nav,.jump-backdrop,.jump-sheet,.rail-dot i,.rail-dot span{transition:none!important}
 }
+
+/* An-Naba 78:8 inside the opening arch */
+.arch-ayah{margin-top:14px;padding-top:12px;position:relative;display:flex;flex-direction:column;align-items:center}
+.arch-ayah::before{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--on-paper-gold,#b08a4a),transparent)}
+.arch-ayah-ar{font-family:var(--ar);font-weight:600;font-size:clamp(24px,7vw,30px);line-height:1.6;color:var(--on-paper,#2f2618)}
+.arch-ayah-en{font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;line-height:1.35;color:var(--on-paper,#2f2618);margin-top:2px}
+.arch-ayah-ref{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--on-paper-soft,#5b4b33);margin-top:3px}
+.arch-copy{bottom:22%}

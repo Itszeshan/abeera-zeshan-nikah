@@ -416,7 +416,7 @@ if (motion && window.ScrollTrigger) {
   const rail = $('#secRail'), nav = $('#secNav'), btn = $('#jumpBtn'), wrap = $('#jump'), sheet = $('#jumpSheet'), list = $('#jumpList');
   if (!rail || !nav || !btn || !wrap) return;
   const NAV = [
-    { id: 'hero', label: 'Invitation' },
+    { id: 'families', label: 'Invitation' },
     { id: 'beginning', label: 'A Blessed Beginning' },
     { id: 'countdown', label: 'Countdown' },
     { id: 'date', label: 'The Nikkah Date' },
