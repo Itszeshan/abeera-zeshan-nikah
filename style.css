@@ -749,3 +749,5 @@ html.nav-open,html.nav-open body{overflow:hidden}
   .sc-line{height:14px}
   .cue-dock .sc-chev{width:13px;height:7px}
 }
+
+.arch-eyebrow{white-space:pre-line;max-width:100%;overflow-wrap:break-word}
