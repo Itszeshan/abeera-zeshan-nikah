@@ -499,4 +499,21 @@ if (motion && window.ScrollTrigger) {
   if (window.__coverDone) reveal();
   else { const t = setInterval(() => { if (window.__coverDone) { clearInterval(t); reveal(); } }, 200); }
 })();
+/* ---------- scroll-down cue on the first screen ---------- */
+(() => {
+  const dock = $('#cueDock'), cue = $('#scrollCue');
+  if (!dock || !cue) return;
+  let shown = false;
+  const update = () => { if (shown) dock.classList.toggle('away', scrollY > 40); };
+  const reveal = () => { if (shown) return; shown = true; dock.classList.add('show'); update(); };
+  if (window.__coverDone) setTimeout(reveal, reduce ? 0 : 500);
+  else { const t = setInterval(() => { if (window.__coverDone) { clearInterval(t); setTimeout(reveal, reduce ? 0 : 700); } }, 200); }
+  addEventListener('scroll', update, { passive: true });
+  cue.addEventListener('click', e => {
+    e.preventDefault();
+    const next = $('#beginning');
+    if (next) next.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+})();
+
 })();

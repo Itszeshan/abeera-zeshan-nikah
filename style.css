@@ -719,3 +719,33 @@ html.nav-open,html.nav-open body{overflow:hidden}
 .sec-contact .contact-note{margin-top:0}
 .thanks-div{display:block;margin:0 auto 14px}
 .begin-kids{font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px;line-height:1.35;color:var(--text);text-align:center;margin:4px auto 18px;max-width:300px}.begin-kids .heart{font-style:normal;font-size:.9em}
+
+/* ---------- scroll-down cue (first screen) ---------- */
+.cue-dock{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translateX(-50%) translateY(8px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s var(--ease),transform .6s var(--ease),visibility 0s linear .55s}
+.cue-dock.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);transition-delay:0s}
+.cue-dock.show .scroll-cue{pointer-events:auto}
+.cue-dock.away{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(6px);transition-delay:0s,0s,.4s}
+.cue-dock .scroll-cue{position:relative;left:auto;bottom:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:8px 18px 4px;text-decoration:none;color:var(--gold-d);-webkit-tap-highlight-color:transparent}
+.cue-dock .scroll-cue .sc-label{font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;letter-spacing:.08em;line-height:1;color:var(--gold-d);text-shadow:0 0 10px rgba(255,244,220,.8)}
+.sc-line{position:relative;display:block;width:1px;height:30px;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gold-d) 25%,transparent),color-mix(in srgb,var(--gold-d) 70%,transparent))}
+.sc-line i{position:absolute;left:0;top:-45%;width:1px;height:45%;background:linear-gradient(180deg,transparent,var(--crimson) 60%,var(--gold-l));animation:cueFlow 2.2s cubic-bezier(.5,0,.4,1) infinite}
+@keyframes cueFlow{0%{top:-45%;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:100%;opacity:0}}
+.cue-dock .sc-chev{display:block;width:16px;height:8px;margin-top:-3px;color:var(--gold-d);animation:cueBob 2.2s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+.cue-dock .scroll-cue:focus-visible{outline:1px solid var(--gold-d);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.sc-line i{display:none}.cue-dock .sc-chev{opacity:.9}}
+@media (max-height:700px){.sc-line{height:22px}}
+
+/* short / squarer phones: the arch fills the screen, so the cue sits in the clear centre of the arch's lower curve */
+.cue-dock.in-arch{top:calc(-28px + min(100vw,480px) * 1.5467);bottom:auto}
+/* very small phones: tighter copy inside the arch, so use a compact cue a touch lower */
+@media (max-width:340px){
+  .cue-dock.in-arch{top:calc(-28px + min(100vw,480px) * 1.60)}
+  .cue-dock .scroll-cue{gap:3px;padding-top:2px}
+  .cue-dock .scroll-cue .sc-label{font-size:13px}
+  .sc-line{height:14px}
+  .cue-dock .sc-chev{width:13px;height:7px}
+}
